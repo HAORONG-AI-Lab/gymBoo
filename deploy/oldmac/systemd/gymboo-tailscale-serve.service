@@ -1,0 +1,15 @@
+[Unit]
+Description=Persist Tailscale Serve for gymBoo MCP
+After=tailscaled.service network-online.target
+Wants=tailscaled.service
+Requires=tailscaled.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=-/etc/gymboo/watchdog.env
+ExecStart=/usr/bin/tailscale serve --bg --https=8443 http://127.0.0.1:3004
+ExecStop=/usr/bin/tailscale serve --https=8443 off
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the gymBoo MCP watchdog every 30 seconds
+
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=30s
+AccuracySec=5s
+Persistent=true
+Unit=gymboo-mcp-watchdog.service
+
+[Install]
+WantedBy=timers.target
