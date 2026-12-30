@@ -1,0 +1,10 @@
+[Unit]
+Description=gymBoo MCP health watchdog
+After=docker.service gymboo-compose.service tailscaled.service
+Wants=gymboo-compose.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/gymboo/watchdog.env
+ExecStart=@LIBDIR@/watchdog.sh
+Nice=10

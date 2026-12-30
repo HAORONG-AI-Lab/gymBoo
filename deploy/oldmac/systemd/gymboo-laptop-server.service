@@ -1,0 +1,11 @@
+[Unit]
+Description=Keep the oldmac laptop awake as a server
+After=systemd-logind.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
+
+[Install]
+WantedBy=multi-user.target

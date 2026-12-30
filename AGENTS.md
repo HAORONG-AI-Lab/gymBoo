@@ -1,6 +1,6 @@
 # AGENTS.md
 
-*Last updated: 2026-12-27*
+*Last updated: 2026-12-30*
 
 This is the repo-root monorepo guide for SparkyFitness. Use it to choose the right package, understand shared repo-level rules, and find the next guide to read.
 
@@ -43,6 +43,7 @@ For `docs/` and `SparkyFitnessGarmin/`, there is no package-level `AGENTS.md`. `
 - `SparkyFitnessZeppAuth/` - Cloudflare Worker behind `https://zepp-auth.sparkyfitness.com`, the Zepp (Amazfit) OAuth relay for #301. Zepp grants SparkyFitness one shared client ID, and the token exchange needs a secret that self-hosted servers must not hold, so the relay will keep it; each user's server calls `api-open.zepp.com` directly, so health data never passes through it. Currently registration-only: bare `GET`/`HEAD` on `/api/zepp/oauth/callback` and `/api/zepp/data/callback` return 200, and everything else is refused. Plain JS, deployed with `wrangler deploy` from the folder; not a `pnpm` workspace package. Keep secrets out of `SparkyFitnessTag/`.
 - `custom_components/sparkyfitness/` + `hacs.json` - Home Assistant custom integration (Python), talking to the existing `/api` with an API key; no server changes. Sensors for today's calories, macros, water, workouts, last workout, body composition, weight, steps, sleep, mood, brushing, medications taken and fasting; actions to log water, drinks, medication, oral care, weight and mood and to start/end a fast; options (poll interval), re-auth and diagnostics. Optional sources (check-in, sleep, mood, oral care, medications) never fail a poll. Lives at the repo root because the Home Assistant Marketplace expects `hacs.json` and `custom_components/<domain>/` there. Its `manifest.json` version is bumped by release-please (`extra-files`) and stays in step with the release tag (the tag has a `v`, the manifest does not; HACS never compares them); `.github/workflows/home-assistant.yml` runs hassfest and the HACS action, both required by the catalog. `scripts/set-version.js` also stamps the manifest. Python tests live in `tests/home_assistant/` (run by the same workflow); user guide: `docs/src/features/home-assistant.md`. Not a `pnpm` workspace package. Read-only API keys give sensors only.
 - `docker/`, `helm/`, `.github/` - infra and deployment assets.
+- `DEPLOY_OLDMAC.md` and `deploy/oldmac/` - runbook and host scripts for the oldmac laptop server: MCP/API health probes, Compose watchdog, Tailscale Serve persistence, laptop lid/sleep hardening, outage evidence collection, and ntfy/webhook alerts.
 - `umbrel/sparkyfitness/` - Umbrel App Store package (manifest, compose, derived secrets), submitted to `getumbrel/umbrel-apps`. See `umbrel/README.md`.
 - `db_schema_backup.sql` - repo-root schema snapshot kept in sync by CI (`.github/workflows/schema-backup.yml`); never hand-edit or regenerate locally.
 - `docker/.env.example` - tracked env template commonly copied to repo-root `.env`.

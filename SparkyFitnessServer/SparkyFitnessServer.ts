@@ -75,6 +75,7 @@ import healthDataRoutes from './integrations/healthData/healthDataRoutes.js';
 import sleepRoutes from './routes/sleepRoutes.js';
 import sleepScienceRoutes from './routes/sleepScienceRoutes.js';
 import healthRoutes from './routes/healthRoutes.js';
+import mcpHealthRoutes from './routes/mcpHealthRoutes.js';
 import externalProviderRoutes from './routes/externalProviderRoutes.js';
 import syncedDataRoutes from './routes/syncedDataRoutes.js';
 import garminRoutes from './routes/garminRoutes.js';
@@ -346,6 +347,10 @@ export function createApp(): express.Express {
     if (req.method === 'HEAD' || !metadataResponse.body) return res.end();
     return res.send(Buffer.from(await metadataResponse.arrayBuffer()));
   });
+  // Public MCP liveness, mounted before the authenticated /mcp chain so a
+  // watchdog can probe it without an API key. /mcp/health must stay ahead of
+  // app.use('/mcp'), which would otherwise swallow the path.
+  app.use('/mcp/health', mcpHealthRoutes);
   // External MCP endpoint — a self-contained chain mounted top-level (not /api)
   // to skip the /api/auth interceptor and cache-control middleware. It sits
   // before the global parser so its route-local parser wins (the global
