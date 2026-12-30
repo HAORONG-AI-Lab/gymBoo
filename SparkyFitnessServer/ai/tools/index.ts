@@ -12,6 +12,7 @@ import { normalizeToolArguments } from './normalizeToolArguments.js';
 import { OWN_ACCOUNT_ONLY_TOOLS } from './ownAccountOnlyTools.js';
 import { ERRORS, isPermissionDenied } from './errors.js';
 import { buildActivitySamplesTools } from './activitySamplesTools.js';
+import { buildHeartRateTools } from './heartRateTools.js';
 import {
   checkNamedAccount,
   offerFamilyMembers,
@@ -125,6 +126,7 @@ const CATEGORY_BUILDERS: Record<
     (u, tz) => buildExerciseTools(u, tz),
     (u, tz) => buildExerciseStatsTools(u, tz),
     (u, tz) => buildActivitySamplesTools(u, tz),
+    (u, tz) => buildHeartRateTools(u, tz),
     (u, tz) => buildWorkoutPlanTools(u, tz),
     (u, tz) => buildRunProgramTools(u, tz),
     (u, tz) => buildTrainingPlannerTools(u, tz),

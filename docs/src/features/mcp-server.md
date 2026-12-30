@@ -56,6 +56,8 @@ Manage your workouts, track strength progress, and use presets.
 | **Adaptive Coaching** | `get_workout_coaching`  | "Will my Push Day change next time, and why?"          |
 | **Workout Programs**  | `list_workout_splits`, `recommend_workout_split`, `import_workout_split` | "I train at home with dumbbells three days a week. Which program fits, and add it." |
 | **Activity Samples**  | `sparky_get_activity_samples` | "How did my heart rate change during yesterday's run?" |
+| **Workout heart rate** | `sparky_get_workout_heart_rate` | "Show the per-minute heart rate curve for that basketball session." |
+| **Heart rate range** | `sparky_get_heart_rate_range` | "What was my heart rate from 7pm to 9pm last night?" |
 
 ### 📈 Biometrics & Check-ins
 
